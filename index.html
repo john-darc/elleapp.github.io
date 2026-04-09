@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Elle, Mon Rayon de Soleil</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: #0d0d0d;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Montserrat', sans-serif;
+      overflow: hidden;
+    }
+
+    /* ═══════════════════════════════════════════
+       APP CONTAINER — format 9:16 mobile
+    ═══════════════════════════════════════════ */
+    #app-container {
+      position: relative;
+      width: 390px;
+      height: 844px;
+      border-radius: 52px;
+      overflow: hidden;
+      box-shadow:
+        0 0 0 1px rgba(255,255,255,0.08),
+        0 40px 120px rgba(0,0,0,0.7),
+        inset 0 0 0 1px rgba(255,255,255,0.05);
+      background: #1a0e05;
+    }
+
+    /* Responsive mobile natif */
+    @media (max-height: 860px) {
+      #app-container {
+        width: 100vw;
+        height: 100vh;
+        border-radius: 0;
+        box-shadow: none;
+      }
+    }
+
+    /* ═══════════════════════════════════════════
+       SYSTÈME DE PAGES
+    ═══════════════════════════════════════════ */
+    .page {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateY(18px);
+      will-change: opacity, transform;
+    }
+
+    .page.active {
+      opacity: 1;
+      pointer-events: all;
+      transform: translateY(0);
+    }
+
+    /* ═══════════════════════════════════════════
+       PAGE HOME
+    ═══════════════════════════════════════════ */
+    #page-home {
+      background: #ff780a02;
+    }
+
+   .home-visual {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  /* Étape 1 : Fond noir pour que l'image paraisse sombre quand on baisse son opacité */
+  background: #000; 
+}
+
+/* Étape 2 : L'image seule avec son opacité */
+.home-visual::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url('elle1.jpeg');
+  background-size: cover;
+  background-position: center 15%;
+  opacity: 0.4; /* <--- ICI : Tu règles l'opacité de l'image (0.4 = 40%) */
+  z-index: 1;
+}
+
+/* Étape 3 : Le dégradé de Claude par-dessus l'image */
+.home-visual::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  /* On garde le dégradé luxueux de Claude */
+  background: linear-gradient(165deg, rgba(15,5,0,0.2) 0%, rgba(43,17,0,0.4) 35%, rgba(74,32,0,0.6) 65%, rgba(122,59,16,0.8) 100%);
+  z-index: 2; /* Il est au-dessus de l'image (z-index 1) */
+}
+
+/* Étape 4 : On s'assure que tout le reste (soleil, texte) est encore au-dessus */
+.sun, .home-headline, .deco-lines {
+  z-index: 3;
+}
+
+    /* Soleil */
+    .sun {
+      position: absolute;
+      top: 52px;
+      right: 56px;
+      width: 96px;
+      height: 96px;
+    }
+
+    .sun-core {
+      position: absolute;
+      inset: 12px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 40% 40%, #ffe566, #f0980a 60%, #c05a00 100%);
+      animation: sunPulse 4s ease-in-out infinite;
+    }
+
+    .sun-halo {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,200,60,0.25) 40%, transparent 72%);
+      animation: sunHalo 4s ease-in-out infinite 0.5s;
+    }
+
+    .sun-halo2 {
+      position: absolute;
+      inset: -16px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,160,30,0.10) 40%, transparent 68%);
+      animation: sunHalo 5s ease-in-out infinite 1s;
+    }
+
+    @keyframes sunPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.07); }
+    }
+    @keyframes sunHalo {
+      0%, 100% { transform: scale(1); opacity: 0.7; }
+      50% { transform: scale(1.12); opacity: 1; }
+    }
+
+    /* Lignes décoratives dorées */
+    .deco-lines {
+      position: absolute;
+      top: 28px;
+      left: 32px;
+      opacity: 0.3;
+    }
+
+    .deco-lines span {
+      display: block;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255,200,80,0.8), transparent);
+      margin-bottom: 6px;
+      animation: lineFade 3s ease-in-out infinite;
+    }
+
+    .deco-lines span:nth-child(1) { width: 60px; animation-delay: 0s; }
+    .deco-lines span:nth-child(2) { width: 40px; animation-delay: 0.3s; }
+    .deco-lines span:nth-child(3) { width: 80px; animation-delay: 0.6s; }
+
+    @keyframes lineFade {
+      0%, 100% { opacity: 0.4; }
+      50% { opacity: 1; }
+    }
+
+    .home-headline {
+      position: absolute;
+      bottom: 32px;
+      left: 36px;
+      right: 36px;
+    }
+
+    .eyebrow {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 4.5px;
+      color: rgba(255,195,80,0.65);
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .home-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 38px;
+      line-height: 1.12;
+      color: #fff;
+      font-weight: 400;
+    }
+
+    .home-title em {
+      font-style: italic;
+      color: #ffc84a;
+    }
+
+    .home-tagline {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 10.5px;
+      font-weight: 300;
+      color: rgb(255, 255, 255);
+      letter-spacing: 2px;
+      margin-top: 12px;
+      text-transform: uppercase;
+    }
+
+    /* Panneau bas - Home */
+    .home-panel {
+      background: #faf8f5;
+      border-radius: 40px 40px 0 0;
+      padding: 28px 28px 44px;
+      box-shadow: 0 -8px 40px rgba(0,0,0,0.25);
+    }
+
+    .panel-label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 8.5px;
+      font-weight: 600;
+      letter-spacing: 3.5px;
+      color: #bbb;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .menu-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 17px 20px 17px 22px;
+      border-radius: 18px;
+      border: none;
+      cursor: pointer;
+      margin-bottom: 10px;
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1),
+                  box-shadow 0.22s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .menu-btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(255,255,255,0.12);
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    .menu-btn:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+    .menu-btn:hover::before { opacity: 1; }
+    .menu-btn:active { transform: scale(0.975); }
+
+    .menu-btn.orange {
+      background: linear-gradient(130deg, #ff8b3d 0%, #e85d04 55%, #c44a00 100%);
+      box-shadow: 0 6px 20px rgba(232,93,4,0.35);
+    }
+    .menu-btn.blue {
+      background: linear-gradient(130deg, #5ba3e8 0%, #2266bb 55%, #0f3e7c 100%);
+      box-shadow: 0 6px 20px rgba(34,102,187,0.35);
+    }
+    .menu-btn.green {
+      background: linear-gradient(130deg, #72c770 0%, #2d8f2a 55%, #1a5c18 100%);
+      box-shadow: 0 6px 20px rgba(45,143,42,0.30);
+    }
+
+    .btn-text-wrap { display: flex; flex-direction: column; align-items: flex-start; }
+
+    .btn-name {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      color: rgba(255,255,255,0.95);
+      text-transform: uppercase;
+    }
+
+    .btn-tagline {
+      font-family: 'Playfair Display', serif;
+      font-size: 12px;
+      font-style: italic;
+      color: rgba(255,255,255,0.6);
+      margin-top: 2px;
+    }
+
+    .btn-arrow {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 16px;
+      color: #fff;
+      transition: transform 0.2s;
+    }
+
+    .menu-btn:hover .btn-arrow { transform: translateX(3px); }
+
+    /* ═══════════════════════════════════════════
+       PAGES DÉTAIL — structure commune
+    ═══════════════════════════════════════════ */
+    .detail-visual {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+      min-height: 0;
+    }
+
+    /* Fond de base par page */
+    #page-authenticite .detail-visual {
+      flex: 1;
+  position: relative;
+  overflow: hidden;
+      background: linear-gradient(155deg, #2a0c00 0%, #5c2200 40%, #a04010 70%, #c86020 100%);
+    }
+    #page-authenticite .detail-visual::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url('auth.jpeg');
+  background-size: cover;
+  background-position: 50% 15%;
+  opacity: 0.5; /* RÉGLAGE DE L'IMAGE ICI */
+  z-index: 1;
+}
+    #page-force .detail-visual {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  background: #000;
+}
+
+#page-force .detail-visual::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url('force.jpeg');
+  background-size: cover;
+  background-position: 50% 20%;
+  opacity: 0.5; /* RÉGLAGE DE L'IMAGE ICI */
+  z-index: 1;
+}
+    #page-sensibilite .detail-visual ::before {
+      flex: 1;
+  position: relative;
+  overflow: hidden;
+      background: linear-gradient(155deg, #021502 0%, #0b300a 40%, #1a5c18 70%, #2d8040 100%);
+    }
+    #page-sensibilite .detail-visual::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url('sen.jpeg');
+  background-size: cover;
+  background-position: center 32%;
+  opacity: 0.5; /* RÉGLAGE DE L'IMAGE ICI */
+  z-index: 1;
+}
+#page-bonus .detail-visual {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  background: #000;
+}
+
+#page-bonus .detail-visual::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url('force1.jpeg');
+  background-size: cover;
+  background-position: center top;
+  opacity: 0.5; /* RÉGLAGE DE L'IMAGE ICI */
+  z-index: 1;
+}
+
+    /* Overlay coloré */
+    .detail-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    #page-authenticite .detail-overlay {
+      background:
+        radial-gradient(ellipse 200px 250px at 65% 35%, rgba(255,130,40,0.40) 0%, transparent 65%),
+        radial-gradient(ellipse 120px 160px at 20% 70%, rgba(200,60,0,0.25) 0%, transparent 60%);
+    }
+    #page-force .detail-overlay {
+      background:
+        radial-gradient(ellipse 200px 250px at 65% 35%, rgba(60,140,255,0.35) 0%, transparent 65%),
+        radial-gradient(ellipse 120px 160px at 20% 70%, rgba(10,50,140,0.25) 0%, transparent 60%);
+    }
+    #page-sensibilite .detail-overlay {
+      background:
+        radial-gradient(ellipse 200px 250px at 65% 35%, rgba(60,200,80,0.30) 0%, transparent 65%),
+        radial-gradient(ellipse 120px 160px at 20% 70%, rgba(10,100,20,0.25) 0%, transparent 60%);
+    }
+
+    /* Orbe flottant décoratif */
+    .orb {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -55%);
+      border-radius: 50%;
+      opacity: 0.18;
+      animation: orbFloat 5s ease-in-out infinite;
+    }
+
+    #page-authenticite .orb {
+      width: 200px; height: 200px;
+      background: radial-gradient(circle, #ff9040, transparent 70%);
+    }
+    #page-force .orb {
+      width: 200px; height: 200px;
+      background: radial-gradient(circle, #60b0ff, transparent 70%);
+    }
+    #page-sensibilite .orb {
+      width: 200px; height: 200px;
+      background: radial-gradient(circle, #80e880, transparent 70%);
+    }
+
+    @keyframes orbFloat {
+      0%, 100% { transform: translate(-50%, -55%) scale(1); }
+      50% { transform: translate(-50%, -60%) scale(1.08); }
+    }
+
+    /* Particules lumineuses flottantes */
+    .particles {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      animation: particleFloat linear infinite;
+      opacity: 0;
+    }
+
+    @keyframes particleFloat {
+      0% { transform: translateY(0) translateX(0); opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 0.6; }
+      100% { transform: translateY(-120px) translateX(20px); opacity: 0; }
+    }
+
+    /* Barre de navigation haut */
+    .detail-topbar {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 22px 26px 0;
+      z-index: 20;
+    }
+
+    .btn-home {
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.28);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      font-size: 16px;
+      color: #fff;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .btn-home:hover { background: rgba(255,255,255,0.25); transform: scale(1.08); }
+
+    .page-badge {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 8px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.85);
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.22);
+      padding: 5px 14px;
+      border-radius: 20px;
+      backdrop-filter: blur(6px);
+    }
+
+    /* Numéro grand décoratif en visual */
+    .visual-number {
+      position: absolute;
+      bottom: 24px;
+      left: 32px;
+      font-family: 'Playfair Display', serif;
+      font-size: 100px;
+      font-weight: 700;
+      line-height: 1;
+      color: rgba(255, 255, 255, 0.633);
+      letter-spacing: -4px;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    /* Panneau bas — Détail */
+    .detail-panel {
+      background: #faf8f5;
+      border-radius: 40px 40px 0 0;
+      padding: 26px 30px 44px;
+      position: relative;
+      z-index: 10;
+      box-shadow: 0 -12px 50px rgba(0,0,0,0.3);
+    }
+
+    .handle {
+      width: 44px; height: 4px;
+      border-radius: 2px;
+      background: #ddd;
+      margin: 0 auto 22px;
+    }
+
+    .detail-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      font-weight: 400;
+      line-height: 1.2;
+      color: #1a1a1a;
+      margin-bottom: 6px;
+    }
+
+    .detail-title em { font-style: italic; }
+
+    .accent-line {
+      height: 2px;
+      width: 48px;
+      border-radius: 1px;
+      margin: 14px 0 18px;
+    }
+
+    #page-authenticite .accent-line { background: #e85d04; }
+    #page-force .accent-line { background: #2266bb; }
+    #page-sensibilite .accent-line { background: #2d8f2a; }
+
+    .poem {
+      font-family: 'Playfair Display', serif;
+      font-size: 14.5px;
+      line-height: 1.9;
+      color: #161616;
+      font-style: italic;
+      margin-bottom: 20px;
+    }
+
+    .poem-quote {
+      padding: 14px 18px;
+      border-radius: 0 12px 12px 0;
+      border-left: 3px solid;
+    }
+
+    #page-authenticite .poem-quote {
+      background: #fff5ef;
+      border-color: #e85d04;
+    }
+    #page-force .poem-quote {
+      background: #eff4fc;
+      border-color: #2266bb;
+    }
+    #page-sensibilite .poem-quote {
+      background: #eef7ee;
+      border-color: #2d8f2a;
+    }
+
+    .poem-quote p {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px;
+      font-weight: 500;
+      line-height: 1.65;
+      color: #424242;
+      letter-spacing: 0.3px;
+    }
+
+    /* ═══════════════════════════════════════════
+       PAGE BONUS
+    ═══════════════════════════════════════════ */
+    #page-bonus .detail-visual {
+      background: linear-gradient(155deg, #1a0a20 0%, #360f50 40%, #5c1f7a 70%, #9040aa 100%);
+    }
+    #page-bonus .detail-overlay {
+      background:
+        radial-gradient(ellipse 200px 250px at 65% 35%, rgba(200,100,255,0.35) 0%, transparent 65%),
+        radial-gradient(ellipse 120px 160px at 20% 70%, rgba(100,20,180,0.25) 0%, transparent 60%);
+    }
+    #page-bonus .orb {
+      width: 200px; height: 200px;
+      background: radial-gradient(circle, #d070ff, transparent 70%);
+    }
+    #page-bonus .accent-line { background: #8030cc; }
+    #page-bonus .poem-quote { background: #f5eeff; border-color: #8030cc; }
+
+    /* Étoiles animées pour le bonus */
+    .star {
+      position: absolute;
+      width: 3px; height: 3px;
+      border-radius: 50%;
+      background: #950c6c;
+      animation: twinkle 2s ease-in-out infinite;
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.1; transform: scale(0.8); }
+      50% { opacity: 0.9; transform: scale(1.3); }
+    }
+
+    /* ═══════════════════════════════════════════
+       SCROLLBAR hidden
+    ═══════════════════════════════════════════ */
+    ::-webkit-scrollbar { display: none; }
+
+  </style>
+</head>
+<body>
+
+<div id="app-container">
+
+  <!-- ══════════════════════════════════
+       PAGE HOME
+  ══════════════════════════════════ -->
+  <section class="page active" id="page-home">
+
+    <div class="home-visual">
+      <div class="deco-lines">
+        <span></span><span></span><span></span>
+      </div>
+      <div class="sun">
+        <div class="sun-halo2"></div>
+        <div class="sun-halo"></div>
+        <div class="sun-core"></div>
+      </div>
+      <div class="home-headline">
+        <p class="eyebrow">une ode à</p>
+        <h1 class="home-title">Elle,<br><em>Mon Rayon<br>de Soleil</em></h1>
+        <p class="home-tagline">Un portrait en trois lumières</p>
+      </div>
+    </div>
+
+    <div class="home-panel">
+      <p class="panel-label">Choisir une lumière</p>
+
+      <button class="menu-btn orange" onclick="showPage('page-authenticite')">
+        <div class="btn-text-wrap">
+          <span class="btn-name">Authenticité</span>
+          <span class="btn-tagline">Ce qu'elle est vraiment</span>
+        </div>
+        <div class="btn-arrow">→</div>
+      </button>
+
+      <button class="menu-btn blue" onclick="showPage('page-force')">
+        <div class="btn-text-wrap">
+          <span class="btn-name">Force</span>
+          <span class="btn-tagline">Ce qui la porte</span>
+        </div>
+        <div class="btn-arrow">→</div>
+      </button>
+
+      <button class="menu-btn green" onclick="showPage('page-sensibilite')">
+        <div class="btn-text-wrap">
+          <span class="btn-name">Sensibilité</span>
+          <span class="btn-tagline">Ce qui la touche</span>
+        </div>
+        <div class="btn-arrow">→</div>
+      </button>
+
+      <button class="menu-btn" style="background:linear-gradient(130deg,#b060e0 0%,#7020b0 55%,#3a0870 100%);box-shadow:0 6px 20px rgba(112,32,176,0.35);margin-bottom:0;" onclick="showPage('page-bonus')">
+        <div class="btn-text-wrap">
+          <span class="btn-name">Bonus</span>
+          <span class="btn-tagline">Ce qui la rend unique</span>
+        </div>
+        <div class="btn-arrow">✦</div>
+      </button>
+
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════
+       PAGE AUTHENTICITÉ
+  ══════════════════════════════════ -->
+  <section class="page" id="page-authenticite">
+
+    <div class="detail-visual">
+      <div class="detail-overlay"></div>
+      <div class="orb"></div>
+
+      <!-- Particules orange -->
+      <div class="particles" id="particles-auth"></div>
+
+      <div class="visual-number">01</div>
+
+      <div class="detail-topbar">
+        <button class="btn-home" onclick="showPage('page-home')" aria-label="Retour accueil">⌂</button>
+        <span class="page-badge">Authenticité</span>
+        <div style="width:38px"></div>
+      </div>
+    </div>
+
+    <div class="detail-panel">
+      <div class="handle"></div>
+      <h2 class="detail-title">L'art d'être <em>vraie</em></h2>
+      <div class="accent-line"></div>
+      <p class="poem">
+        Elle n'a jamais appris à porter de masque.<br>
+        Chaque mot qu'elle dit vient de là,<br>
+        de cette source que peu savent trouver —<br>
+        l'endroit où l'on n'a plus besoin<br>
+        de prétendre.
+      </p>
+      <div class="poem-quote">
+        <p>"<b>Être soi sans excuses, c'est le courage le plus rare.</b> Elle le pratique chaque jour, naturellement, c'est vraiment une seconde nature."</p>
+      </div>
+    </div>
+
+  </section>
+
+
+  <!-- ══════════════════════════════════
+       PAGE FORCE
+  ══════════════════════════════════ -->
+  <section class="page" id="page-force">
+
+    <div class="detail-visual">
+      <div class="detail-overlay"></div>
+      <div class="orb"></div>
+
+      <div class="particles" id="particles-force"></div>
+
+      <div class="visual-number">02</div>
+
+      <div class="detail-topbar">
+        <button class="btn-home" onclick="showPage('page-home')" aria-label="Retour accueil">⌂</button>
+        <span class="page-badge">Force</span>
+        <div style="width:38px"></div>
+      </div>
+    </div>
+
+    <div class="detail-panel">
+      <div class="handle"></div>
+      <h2 class="detail-title">Une force <em>douce</em></h2>
+      <div class="accent-line"></div>
+      <p class="poem">
+        Sa force ne crie pas.<br>
+        Elle ne renverse pas les murs —<br>
+        elle connait ses limites,<br>
+        et elle sait ce qu'il faut pour son âme <br>
+        seuls les gens solides possèdent cette qualité.
+      </p>
+      <div class="poem-quote">
+        <p>"Elle tient debout quand tout vacille, et tend la main aux autres pendant ce temps. Sa solidité est un cadeau qu'elle offre sans le savoir."</p>
+      </div>
+    </div>
+
+  </section>
+
+
+  <!-- ══════════════════════════════════
+       PAGE SENSIBILITÉ
+  ══════════════════════════════════ -->
+  <section class="page" id="page-sensibilite">
+
+    <div class="detail-visual">
+      <div class="detail-overlay"></div>
+      <div class="orb"></div>
+
+      <div class="particles" id="particles-sensi"></div>
+
+      <div class="visual-number">03</div>
+
+      <div class="detail-topbar">
+        <button class="btn-home" onclick="showPage('page-home')" aria-label="Retour accueil">⌂</button>
+        <span class="page-badge">Sensibilité</span>
+        <div style="width:38px"></div>
+      </div>
+    </div>
+
+    <div class="detail-panel">
+      <div class="handle"></div>
+      <h2 class="detail-title">Un cœur <em>à vif</em></h2>
+      <div class="accent-line"></div>
+      <p class="poem">
+        Elle ressent les choses deux fois.<br>
+        Une fois pour elle, une fois pour l'autre.<br>
+        C'est épuisant, et c'est magnifique —<br>
+        ce don d'être touchée<br>
+        par ce que le monde oublie de voir.
+      </p>
+      <div class="poem-quote">
+        <p>"Sa sensibilité n'est pas une fragilité. C'est sa façon d'aimer plus grand que la plupart des gens n'osent même imaginer."</p>
+      </div>
+    </div>
+
+  </section>
+
+
+  <!-- ══════════════════════════════════
+       PAGE BONUS
+  ══════════════════════════════════ -->
+  <section class="page" id="page-bonus">
+
+    <div class="detail-visual">
+      <div class="detail-overlay"></div>
+      <div class="orb"></div>
+
+      <!-- Étoiles -->
+      <div id="stars-container"></div>
+
+      <div class="visual-number">✦</div>
+
+      <div class="detail-topbar">
+        <button class="btn-home" onclick="showPage('page-home')" aria-label="Retour accueil">⌂</button>
+        <span class="page-badge">Bonus</span>
+        <div style="width:38px"></div>
+      </div>
+    </div>
+
+    <div class="detail-panel">
+      <div class="handle"></div>
+      <h2 class="detail-title">Ce qui la rend <em>unique</em></h2>
+      <div class="accent-line"></div>
+      <p class="poem">
+        Il y a des gens qui illuminent une pièce<br>
+        rien qu'en y entrant.<br>
+        Elle, c'est différent —<br>
+        elle illumine les gens,<br>
+        longtemps après être partie.
+      </p>
+      <div class="poem-quote" style="border-color:#8030cc;background:#f5eeff;">
+        <p>Chaque fois que son sourire s'éclaire, c'est mon coeur qui se réjouit.<br>
+  Elle ne s'en rend pas compte, mais quand elle sourit, elle est cette promesse tenue que tout ira bien.<br>
+  <strong>Elle est mon rayon de soleil.</strong></p>
+      </div>
+    </div>
+
+  </section>
+
+</div><!-- /#app-container -->
+
+
+<script>
+  /* ═══════════════════════════════════════════════
+     GESTIONNAIRE DE PAGES
+  ═══════════════════════════════════════════════ */
+  function showPage(pageId) {
+    const pages = document.querySelectorAll('.page');
+    pages.forEach(function(p) {
+      p.classList.remove('active');
+    });
+    const target = document.getElementById(pageId);
+    if (target) {
+      target.classList.add('active');
+    }
+  }
+
+  /* ═══════════════════════════════════════════════
+     GÉNÉRATION DE PARTICULES FLOTTANTES
+  ═══════════════════════════════════════════════ */
+  function createParticles(containerId, color) {
+    var container = document.getElementById(containerId);
+    if (!container) return;
+
+    for (var i = 0; i < 12; i++) {
+      var p = document.createElement('div');
+      p.className = 'particle';
+
+      var size = Math.random() * 3 + 1.5;
+      var left = Math.random() * 90 + 5;
+      var bottom = Math.random() * 60;
+      var duration = Math.random() * 4 + 4;
+      var delay = Math.random() * 6;
+
+      p.style.cssText = [
+        'width:' + size + 'px',
+        'height:' + size + 'px',
+        'left:' + left + '%',
+        'bottom:' + bottom + '%',
+        'background:' + color,
+        'animation-duration:' + duration + 's',
+        'animation-delay:' + delay + 's'
+      ].join(';');
+
+      container.appendChild(p);
+    }
+  }
+
+  createParticles('particles-auth',  'rgba(255,160,60,0.8)');
+  createParticles('particles-force', 'rgba(100,180,255,0.8)');
+  createParticles('particles-sensi', 'rgba(100,230,120,0.8)');
+
+  /* ═══════════════════════════════════════════════
+     ÉTOILES POUR LA PAGE BONUS
+  ═══════════════════════════════════════════════ */
+  (function createStars() {
+    var container = document.getElementById('stars-container');
+    if (!container) return;
+
+    container.style.cssText = 'position:absolute;inset:0;pointer-events:none;';
+
+    for (var i = 0; i < 28; i++) {
+      var s = document.createElement('div');
+      s.className = 'star';
+      s.style.cssText = [
+        'left:' + (Math.random() * 95 + 2) + '%',
+        'top:' + (Math.random() * 90 + 2) + '%',
+        'animation-delay:' + (Math.random() * 3) + 's',
+        'animation-duration:' + (Math.random() * 1.5 + 1.5) + 's',
+        'width:' + (Math.random() > 0.7 ? '4px' : '2.5px'),
+        'height:' + (Math.random() > 0.7 ? '4px' : '2.5px'),
+        'opacity:' + (Math.random() * 0.4 + 0.1)
+      ].join(';');
+      container.appendChild(s);
+    }
+  })();
+
+</script>
+</body>
+</html>
